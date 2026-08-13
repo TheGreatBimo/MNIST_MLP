@@ -71,13 +71,15 @@ class Network():
         # Feedforward
         a = x # current layer
         activations = [x] # activations of each layer
-        zs = []
+        zs = [] # z vectors of each layer
 
         for b,w in zip(self.biases,self.weights):
-            z = np.dot(w,a)+b
+            z = np.dot(w,a)+b # Next layer
             zs.append(z)
             a = sigmoid(z)
             activations.append(a)
+
+        # Backward pass
 
         delta = self.cost_derivative(activations[-1], y) * sigmoid_prime(zs[-1])
         grad_b[-1] = delta
