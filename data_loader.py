@@ -12,9 +12,12 @@ import pickle
 # Third-party libraries
 import numpy as np
 
-def load_data() -> tuple[tuple, tuple, tuple]:
+def load_data(expanded) -> tuple[tuple, tuple, tuple]:
     """Return the MNIST data as tuple containing the Training data, the Validation Data, and The Test Data."""
-    f = gzip.open('./data/mnist.pkl.gz','rb')
+    if expanded:
+        f = gzip.open('./data/mnist_expanded.pkl.gz','rb')
+    else:
+        f = gzip.open('./data/mnist.pkl.gz','rb')
     training_data, validation_data, test_data = pickle.load(f,encoding='latin1')
     f.close()
     return (training_data,validation_data,test_data)
@@ -25,10 +28,10 @@ def vectorized_result(j: np.intp) -> np.ndarray:
     e[j] = 1.0
     return e
 
-def load_data_wrapper() -> tuple[list[tuple],list[tuple],list[tuple]]:
+def load_data_wrapper(expanded = False) -> tuple[list[tuple],list[tuple],list[tuple]]:
     """Return the MNIST data as tuple containing the Training data, the Validation Data, and The Test Data.
     The format is more convenient for use in neural network training."""
-    tr_d, va_d, ts_d = load_data()
+    tr_d, va_d, ts_d = load_data(expanded)
 
     training_inputs = [np.reshape(x,(784,1)) for x in tr_d[0]]
     training_outputs = [vectorized_result(y) for y in tr_d[1]]
