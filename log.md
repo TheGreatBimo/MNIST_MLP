@@ -29,3 +29,14 @@ Vectorized implementation time: 17.16 seconds
 
 Speed factor: ~5
 Same accuracy.
+
+## 17:08 December 23, 2026
+#### First logged training session with the regularization and Cross Entropy cost function.
+layers = [784, 100, 10]
+epochs = 15
+mini_batch_size = 10
+eta = 0.5
+lmbda = 5
+
+Training time: 117 seconds
+Accuracy: 98.1%
